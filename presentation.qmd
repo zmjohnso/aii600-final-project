@@ -14,7 +14,7 @@ format:
     margin: 0.045
     title-slide-attributes:
       data-notes: >-
-        Imagine you already own Bitcoin and someone offers to pay you today in exchange for some of your upside next week. When is that trade worth making? That’s my question. A covered call pays you a premium up front. If Bitcoin finishes above the strike, you owe a payout that grows as the price rises. I measure the result in Bitcoin because I’m asking whether the rule grows the BTC holding compared with doing nothing. The chart shows the spot price history, with the final 52 weeks shaded. I fit the models on the earlier weeks and used that shaded year to evaluate them. The prices are observed. The option premiums are simulated.
+        Imagine you already own Bitcoin and someone offers to pay you today in exchange for some of your upside next week. When is that trade worth making? That’s my question. A covered call pays you a premium up front. If Bitcoin finishes above the strike, you owe a payout that grows as the price rises. I measure the result in satoshis, or sats. One bitcoin contains 100 million sats. I’m asking whether the rule leaves me with more sats than simply holding. The chart shows the spot price history, with the final 52 weeks shaded. I fit the models on the earlier weeks and used that shaded year to evaluate them. The prices are observed. The option premiums are simulated.
       data-background-image: fig/deck_title.png
       data-background-size: 87% auto
       data-background-position: center 95%
@@ -82,7 +82,7 @@ Every Friday the model starts with how much Bitcoin moved over the past 30 days 
 
 For each candidate strike I compare the premium, after an assumed cost, with the average payout across those outcomes. A low strike usually pays a bigger premium, but it also gives away more upside. A high strike usually earns less and gives away less.
 
-I choose the strike with the best expected net BTC gain, then use Kelly sizing to decide how much of the holding to cover. For example, at typical inputs the candidate call offered about twelve thousand sats per Bitcoin covered. It needed about sixty-five thousand to cover the expected payout and cost. So I held. The model sold in five weeks and held in the other 47.
+I choose the strike with the best expected net BTC gain, then use Kelly sizing to decide how much of the holding to cover. For example, at typical inputs the candidate call offered about twelve thousand sats per hundred million sats covered. It needed about sixty-five thousand to cover the expected payout and cost. So I held. The model sold in five weeks and held in the other 47.
 :::
 
 ## Reason
@@ -178,7 +178,7 @@ Data: [Coin Metrics Community BTC archive](https://github.com/coinmetrics/data/b
 ::: {.notes}
 I also tested whether recent blockchain fees per transaction added information. When I added the lagged fee measure, the 90th-percentile forecast loss fell from about 0.01175 to 0.00924 on this holdout.
 
-How much was that worth for the decision? The estimate was about 193,000 extra sats per BTC held per week under the simulated premiums. The paired interval stretches from roughly minus five thousand to plus 442 thousand. It crosses zero, so the decision benefit remains uncertain.
+How much was that worth for the decision? The estimate was about 193,000 extra satoshis a week for a holding of 100 million satoshis under the simulated premiums. The paired interval stretches from roughly minus five thousand to plus 442 thousand. It crosses zero, so the decision benefit remains uncertain.
 
 My takeaway is that the extra week of volatility contributed little to the decision. The fees gave a better upper-tail forecast in this sample. Before relying on this rule, I’d test whether buyers actually offered those premiums at those strikes.
 :::
