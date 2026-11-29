@@ -13,6 +13,8 @@ format:
     height: 720
     margin: 0.045
     title-slide-attributes:
+      data-notes: >-
+        Imagine you already own Bitcoin and someone offers to pay you today in exchange for some of your upside next week. When is that trade worth making? That’s my question. A covered call pays you a premium up front. If Bitcoin finishes above the strike, you owe a payout that grows as the price rises. I measure the result in Bitcoin because I’m asking whether the rule grows the BTC holding compared with doing nothing. The chart shows the spot price history, with the final 52 weeks shaded. I fit the models on the earlier weeks and used that shaded year to evaluate them. The prices are observed. The option premiums are simulated.
       data-background-image: fig/deck_title.png
       data-background-size: 87% auto
       data-background-position: center 95%
@@ -76,13 +78,17 @@ Choose the strike by expected BTC gain, then size with Kelly.
 ::::
 
 ::: {.notes}
-I ask when a bitcoin holder would write a hypothetical weekly covered call, at what strike, and on how much BTC. I forecast a full weekly return distribution, choose the strike with the most expected net BTC, and size the position by expected log wealth. Holding is available every Friday. Premiums come from a pricing formula anchored to trailing 30-day spot volatility, with an illustrative cost.
+Every Friday the model starts with how much Bitcoin moved over the past 30 days and the past seven days. It uses those inputs to estimate how wide the next week’s range of returns might be. Then it takes the surprises from the training weeks and scales them to that week, giving a set of possible outcomes.
+
+For each candidate strike I compare the premium, after an assumed cost, with the average payout across those outcomes. A low strike usually pays a bigger premium, but it also gives away more upside. A high strike usually earns less and gives away less.
+
+I choose the strike with the best expected net BTC gain, then use Kelly sizing to decide how much of the holding to cover. For example, at typical inputs the candidate call offered about twelve thousand sats per Bitcoin covered. It needed about sixty-five thousand to cover the expected payout and cost. So I held. The model sold in five weeks and held in the other 47.
 :::
 
 ## Reason
 
 ::: {.headline}
-Adding 7-day volatility made little difference
+The simpler 30-day rule performed just as well
 :::
 
 ::: {.sub}
@@ -104,7 +110,11 @@ Adding 7-day volatility made little difference
 ::::
 
 ::: {.notes}
-The exact cumulative gains differ slightly, but both round to 12.0% versus holding under the main hypothetical premium scenario. Adding seven-day volatility changed average weekly log growth by {{< var spot.gap_log >}}. The 90th-percentile pinball loss measures both the size and direction of forecast errors, with more weight on underestimating this upper quantile.
+The main comparison asks whether the extra seven-day volatility input helps. Both policies use the same training weeks, hypothetical pricing curve, cost, and decision rule. The simpler one uses only 30-day volatility.
+
+Under the main premium assumption, the simpler rule gained 11.97 percent over holding, and the expanded rule gained 11.99 percent. I’d favor the simpler rule on this evidence. On the weekly decision score, the model was about 0.00218 log-growth units per week and the baseline about 0.00217. Their unrounded gap was about three millionths per week.
+
+I also checked the forecast of large upward moves separately. The 90th-percentile loss got slightly worse when I added seven-day volatility. The additional input made very little difference to the decision and didn’t improve that measure of the forecast on this holdout.
 :::
 
 ## Risk
@@ -132,7 +142,11 @@ Simulated BTC gain across three assumed premium levels
 ::::
 
 ::: {.notes}
-My least trusted assumption is the premium. The live option bid is unobserved. With premiums reduced by 20%, the model's repriced outcome falls from {{< var spot.model >}} to {{< var spot.low_premium >}} versus holding. With premiums 20% higher, it rises to {{< var spot.high_premium >}}. The forced full call is a separate stress scenario. None of the five writes in the main scenario lost BTC versus holding.
+The assumption I trust least is what a buyer would actually pay. I priced the hypothetical calls using trailing spot volatility. A real bid can reflect expectations about future volatility, the strike, and the spread.
+
+When I cut gross premiums by 20 percent and reran the decision, the model went from five calls to three. Its simulated gain over holding fell from 12 percent to about 2 percent. At 20 percent higher premiums it sold in nine weeks, with a simulated gain of about 17 percent.
+
+The red box asks a different question. Suppose I had already sold an at-the-money call on the entire holding and Bitcoin jumped 20 percent. At the illustrative premium, I would finish with about 13.6 percent less Bitcoin than if I had held. Two of the five calls finished above the strike. In both cases the premium after cost covered the payout. Five writes tell me little about rare losses. That stress test shows how much a rally can cost when I’m already committed.
 :::
 
 ## Value
@@ -162,5 +176,9 @@ Data: [Coin Metrics Community BTC archive](https://github.com/coinmetrics/data/b
 :::
 
 ::: {.notes}
-Adding lagged blockchain fees was a secondary test. The 90th-percentile forecast improved on this holdout. The separate portfolio estimate was {{< var spot.fee_sats >}} sats per BTC held per week, with a paired 95% interval of {{< var spot.fee_low >}} to {{< var spot.fee_high >}}. The point estimate is not required to be the midpoint of a bootstrap percentile interval. True historical bids could test the pricing assumption.
+I also tested whether recent blockchain fees per transaction added information. When I added the lagged fee measure, the 90th-percentile forecast loss fell from about 0.01175 to 0.00924 on this holdout.
+
+How much was that worth for the decision? The estimate was about 193,000 extra sats per BTC held per week under the simulated premiums. The paired interval stretches from roughly minus five thousand to plus 442 thousand. It crosses zero, so the decision benefit remains uncertain.
+
+My takeaway is that the extra week of volatility contributed little to the decision. The fees gave a better upper-tail forecast in this sample. Before relying on this rule, I’d test whether buyers actually offered those premiums at those strikes.
 :::
