@@ -1159,9 +1159,9 @@ display:block!important;
 <p>Data: <a href="https://github.com/coinmetrics/data/blob/f1a36afb962731c387bb03982758ab0103063da5/csv/btc.csv">Coin Metrics Community BTC archive</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · transformed for this study</p>
 </div>
 <aside class="notes">
-<p>I also tested whether recent blockchain fees per transaction added information. When I added the lagged fee measure, the 90th-percentile forecast loss fell from about 0.01175 to 0.00924 on this holdout.</p>
-<p>How much was that worth for the decision? The estimate was about 193,000 extra satoshis a week for a holding of 100 million satoshis under the simulated premiums. The paired interval stretches from roughly minus five thousand to plus 442 thousand. It crosses zero, so the decision benefit remains uncertain.</p>
-<p>My takeaway is that the extra week of volatility contributed little to the decision. The fees gave a better upper-tail forecast in this sample. Before relying on this rule, I’d test whether buyers actually offered those premiums at those strikes.</p>
+<p>For each Friday decision, I divided seven days of total Bitcoin network fees by the number of transactions, using data through Wednesday. Higher fees can signal competition for block space. I tested whether that signal helped forecast how wide next week’s range of returns might be, since big rallies can make calls costly.</p>
+<p>With fees, the model’s forecast of unusually large rallies scored about 21 percent better on the test year. It sold calls in 17 weeks versus five, using the same simulated premiums. The estimated benefit was 193,000 sats a week per 100 million sats held. The 95 percent interval runs from about minus 5,000 to plus 442,000 sats. That leaves the benefit for the trading decision uncertain.</p>
+<p>Before relying on this rule, I’d test whether buyers actually offered those premiums at those strikes.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
