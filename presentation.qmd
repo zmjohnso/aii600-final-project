@@ -1,6 +1,6 @@
 ---
 title: "Weekly Bitcoin covered calls"
-subtitle: "Do spot volatility and on-chain fees help decide when to write?"
+subtitle: "Do spot volatility and on-chain fees help decide when to write?<br>In this simulation, upside above the strike settles in satoshis."
 author: "Zachary Johnson"
 date: "2026-12-02"
 date-format: long
@@ -14,7 +14,7 @@ format:
     margin: 0.045
     title-slide-attributes:
       data-notes: >-
-        Imagine you already own Bitcoin and someone offers to pay you today in exchange for some of your upside next week. When is that trade worth making? That’s my question. Each week, I ask whether the premium is worth giving up some of Bitcoin’s upside. If Bitcoin finishes below the strike, I keep the premium and owe nothing. If it finishes above the strike, I owe a payout. I compare what I keep after that payout and costs with what I’d have if I simply held. The chart shows the spot price history, with the final 52 weeks shaded. I fit the models on the earlier weeks and used that shaded year to evaluate them. The prices are observed. The option premiums are simulated.
+        Imagine you already own Bitcoin and someone offers to pay you today in exchange for some of your upside next week. When is that trade worth making? That’s my question. Each week, I ask whether the premium is worth giving up some of Bitcoin’s upside. If Bitcoin finishes at or below the strike, I keep the premium and owe nothing. If Bitcoin finishes above the strike, I give up the upside above that price. In this simulation, I settle that amount in satoshis. I compare what I keep after that payout and costs with what I’d have if I simply held. The chart shows the spot price history, with the final 52 weeks shaded. I fit the models on the earlier weeks and used that shaded year to evaluate them. The prices are observed. The option premiums are simulated.
       data-background-image: fig/deck_title.png
       data-background-size: 87% auto
       data-background-position: center 95%
