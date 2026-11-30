@@ -1040,7 +1040,7 @@ Zachary Johnson
 <p>Write only when the premium justifies the payout risk</p>
 </div>
 <div class="sub">
-<p>Choose the strike by expected BTC gain, then size with Kelly.</p>
+<p>Choose the strike by expected BTC gain, then size with full Kelly.</p>
 </div>
 <div class="deck-grid">
 <div>
@@ -1050,12 +1050,13 @@ Zachary Johnson
 <p><span class="big">5 of 52</span></p>
 <p><span class="small">weeks with a simulated call</span></p>
 <p><span class="caption">Held BTC in the other 47 weeks.</span></p>
+<p><span class="caption">Half Kelly gained 5.88% versus holding over 52 weeks at the main simulated premiums.</span></p>
 </div>
 </div>
 <aside class="notes">
 <p>Every Friday the model starts with how much Bitcoin moved over the past 30 days and the past seven days. It uses those inputs to estimate how wide the next week’s range of returns might be. Then it takes the surprises from the training weeks and scales them to that week, giving a set of possible outcomes.</p>
 <p>For each candidate strike I compare the premium, after an assumed cost, with the average payout across those outcomes. A low strike usually pays a bigger premium, but it also gives away more upside. A high strike usually earns less and gives away less.</p>
-<p>I choose the strike with the best expected net BTC gain, then use Kelly sizing to decide how much of the holding to cover. For example, at typical inputs the candidate call offered about twelve thousand sats per hundred million sats covered. It needed about sixty-five thousand to cover the expected payout and cost. So I held. The model sold in five weeks and held in the other 47.</p>
+<p>I first pick the strike with the best expected net gain. Then I use full Kelly to decide what percentage of my Bitcoin to cover. I also test half Kelly by cutting that percentage in half. At the main simulated premiums, half Kelly finished 5.88 percent ahead of holding, compared with 11.99 percent for full Kelly. Both wrote calls in the same five weeks. For example, at typical inputs the candidate call offered about twelve thousand sats per hundred million sats covered. It needed about sixty-five thousand to cover the expected payout and cost. So I held. The model sold in five weeks and held in the other 47.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
