@@ -80,11 +80,11 @@ Choose the strike by expected BTC gain, then size with full Kelly.
 ::::
 
 ::: {.notes}
-Every Friday the model starts with how much Bitcoin moved over the past 30 days and the past seven days. It uses those inputs to estimate how wide the next week’s range of returns might be. Then it takes the surprises from the training weeks and scales them to that week, giving a set of possible outcomes.
+Every Friday the model starts with how much Bitcoin moved over the past 30 days and the past seven days. It uses those inputs to estimate how wide the next week’s range of returns might be. I measure each past surprise in units of that week’s volatility. Then I multiply it by next week’s forecast volatility and add it to the fitted mean. That gives me possible returns for estimating the call payout.
 
 For each candidate strike I compare the premium, after an assumed cost, with the average payout across those outcomes. A low strike usually pays a bigger premium, but it also gives away more upside. A high strike usually earns less and gives away less.
 
-I first pick the strike with the best expected net gain. Then I use full Kelly to decide what percentage of my Bitcoin to cover. I also test half Kelly by cutting that percentage in half. At the main simulated premiums, half Kelly finished 5.88 percent ahead of holding, compared with 11.99 percent for full Kelly. Both wrote calls in the same five weeks. For example, at typical inputs the candidate call offered about twelve thousand sats per hundred million sats covered. It needed about sixty-five thousand to cover the expected payout and cost. So I held. The model sold in five weeks and held in the other 47.
+I first pick the strike with the best expected net gain. Then I use full Kelly to decide what percentage of my Bitcoin to cover. I also test half Kelly by cutting that percentage in half. At the main simulated premiums, half Kelly finished 5.88 percent ahead of holding, compared with 11.99 percent for full Kelly. Both wrote calls in the same five weeks. For example, at typical inputs the candidate call offered about twelve thousand sats per hundred million sats covered. It needed about sixty-five thousand to cover the expected payout and cost. So I held. The five trades were consecutive Fridays with the highest trailing 30-day volatility in the test. In each case, the simulated premium after costs exceeded the expected payout.
 :::
 
 ## Reason
